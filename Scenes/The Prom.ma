@@ -1,6 +1,6 @@
 //Maya ASCII 2027 scene
 //Name: The Prom.ma
-//Last modified: Sun, Nov 29, 2026 09:06:08 PM
+//Last modified: Mon, Nov 30, 2026 08:36:25 AM
 //Codeset: 1252
 requires maya "2027";
 requires -nodeType "UsdDefaultSettings" -dataType "pxrUsdStageData" "mayaUsdPlugin" "0.37.0";
@@ -10,18 +10,18 @@ fileInfo "product" "Maya 2027";
 fileInfo "version" "2027";
 fileInfo "cutIdentifier" "202607171511-52c21617ee";
 fileInfo "osv" "Windows 11 Home v2009 (Build: 26300)";
-fileInfo "UUID" "C48B9BB0-4EF0-7B1B-5D94-EAB71EA70AE1";
+fileInfo "UUID" "4DD3F6A3-4429-0719-62BB-4B951CCD8B96";
 fileInfo "license" "education";
 createNode transform -s -n "persp";
 	rename -uid "FE5A71E2-45F1-EDF6-25CF-A4B481AE8CE3";
 	setAttr ".v" no;
-	setAttr ".t" -type "double3" -1194.2246370074447 1269.0019365576338 3483.7169678236946 ;
-	setAttr ".r" -type "double3" -13.538352729877028 334.99999999919072 -4.3866922570034241e-16 ;
+	setAttr ".t" -type "double3" -1593.9124725732477 3204.7409440295069 8249.8702161547353 ;
+	setAttr ".r" -type "double3" -18.938352729876556 346.999999999186 -4.080270418322771e-16 ;
 createNode camera -s -n "perspShape" -p "persp";
 	rename -uid "19106514-4750-A591-249F-AFB99DFEA64C";
 	setAttr -k off ".v" no;
 	setAttr ".fl" 34.999999999999993;
-	setAttr ".coi" 3377.4897487394051;
+	setAttr ".coi" 8400.5273773413483;
 	setAttr ".imn" -type "string" "persp";
 	setAttr ".den" -type "string" "persp_depth";
 	setAttr ".man" -type "string" "persp_mask";
