@@ -1,29 +1,29 @@
 //Maya ASCII 2027 scene
 //Name: Phone FNAF.ma
-//Last modified: Mon, Oct 12, 2026 10:19:35 AM
+//Last modified: Tue, Dec 08, 2026 09:47:08 PM
 //Codeset: 1252
 requires maya "2027";
 requires "stereoCamera" "10.0";
-requires -nodeType "aiOptions" -nodeType "aiAOVDriver" -nodeType "aiAOVFilter" -nodeType "aiNormalMap"
-		 -nodeType "aiImagerDenoiserOidn" "mtoa" "5.6.1.1";
+requires -nodeType "aiOptions" -nodeType "aiAOVDriver" -nodeType "aiAOVFilter" -nodeType "aiAreaLight"
+		 -nodeType "aiNormalMap" -nodeType "aiImagerDenoiserOidn" "mtoa" "5.6.1.1";
 currentUnit -l centimeter -a degree -t film;
 fileInfo "application" "maya";
 fileInfo "product" "Maya 2027";
 fileInfo "version" "2027";
 fileInfo "cutIdentifier" "202604221258-70da84b25e";
-fileInfo "osv" "Windows 11 Enterprise v2009 (Build: 26200)";
-fileInfo "UUID" "2C4E9D3E-4EB2-DBA4-1D97-87963A5B7D6D";
+fileInfo "osv" "Windows 11 Enterprise v2009 (Build: 26300)";
+fileInfo "UUID" "3E092978-41FF-41A9-AC0F-C4BF48A72897";
 fileInfo "license" "education";
 createNode transform -s -n "persp";
 	rename -uid "C8B2B023-40D9-9266-B648-7F94DA99DCBA";
 	setAttr ".v" no;
-	setAttr ".t" -type "double3" 4.7024361930567169 28.099665121532503 89.362282163689301 ;
-	setAttr ".r" -type "double3" -12.338352709862498 -5039.8000000007523 1.2734720351852279e-16 ;
+	setAttr ".t" -type "double3" 420.34063462619451 330.58387110984307 1001.9886229125957 ;
+	setAttr ".r" -type "double3" -16.538352709840883 -5017.4000000000106 4.3063792819166176e-16 ;
 createNode camera -s -n "perspShape" -p "persp";
 	rename -uid "0312E3FB-4F50-D125-12E6-8D9161A2FDE7";
 	setAttr -k off ".v" no;
 	setAttr ".fl" 34.999999999999993;
-	setAttr ".coi" 91.201216650201545;
+	setAttr ".coi" 1202.5182454974361;
 	setAttr ".imn" -type "string" "persp";
 	setAttr ".den" -type "string" "persp_depth";
 	setAttr ".man" -type "string" "persp_mask";
@@ -10908,6 +10908,71 @@ createNode mesh -n "Tooth_Mid_RShape" -p "Tooth_Mid_R";
 		107 0 
 		108 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
+createNode transform -n "BG";
+	rename -uid "0A9A726F-46F4-918A-1551-CD8D7A270A4B";
+createNode transform -n "aiAreaLight1" -p "BG";
+	rename -uid "F9BD8073-4486-3F65-6D3B-FFB26B58F4AC";
+	setAttr ".t" -type "double3" -60.108089273698411 45.186725536591311 121.82596380423593 ;
+	setAttr ".r" -type "double3" -22.467145890948562 0 0 ;
+	setAttr ".s" -type "double3" 45.249944617664468 45.249944617664468 45.249944617664468 ;
+createNode aiAreaLight -n "aiAreaLightShape1" -p "aiAreaLight1";
+	rename -uid "660F5E6C-4FF1-22CC-7F1B-C9BC4D0388FC";
+	addAttr -ci true -h true -sn "aal" -ln "attributeAliasList" -dt "attributeAlias";
+	setAttr -k off ".v";
+	setAttr ".csh" no;
+	setAttr ".rcsh" no;
+	setAttr ".ai_exposure" 15;
+	setAttr ".ai_translator" -type "string" "quad";
+	setAttr ".aal" -type "attributeAlias" 4 "exposure" "aiExposure" "normalize" "aiNormalize" ;
+createNode transform -n "aiAreaLight2" -p "BG";
+	rename -uid "7D18C0BC-486F-6180-9269-7AB8E0A9B257";
+	setAttr ".t" -type "double3" 128.91954246766181 45.186725536591311 90.187779908136122 ;
+	setAttr ".r" -type "double3" -22.467145890948562 59.999999999999986 0 ;
+	setAttr ".s" -type "double3" 45.249944617664468 45.249944617664468 45.249944617664468 ;
+createNode aiAreaLight -n "aiAreaLightShape2" -p "aiAreaLight2";
+	rename -uid "C17C42DA-4555-8AF4-3EA2-68BD55DF08C4";
+	addAttr -ci true -h true -sn "aal" -ln "attributeAliasList" -dt "attributeAlias";
+	setAttr -k off ".v";
+	setAttr ".csh" no;
+	setAttr ".rcsh" no;
+	setAttr ".ai_exposure" 15;
+	setAttr ".ai_translator" -type "string" "quad";
+	setAttr ".aal" -type "attributeAlias" 4 "exposure" "aiExposure" "normalize" "aiNormalize" ;
+createNode transform -n "pPlane1" -p "BG";
+	rename -uid "B9E1E693-46FB-CA99-B037-298C9F0F0D73";
+	setAttr ".s" -type "double3" 550.10326186695067 550.10326186695067 550.10326186695067 ;
+createNode mesh -n "pPlaneShape1" -p "pPlane1";
+	rename -uid "1DDC4357-4FD1-0639-C92C-CFA00B34E799";
+	setAttr -k off ".v";
+	setAttr ".vir" yes;
+	setAttr ".vif" yes;
+	setAttr ".pv" -type "double2" 0.5 0.84999999403953552 ;
+	setAttr ".uvst[0].uvsn" -type "string" "map1";
+	setAttr ".cuvs" -type "string" "map1";
+	setAttr ".dcc" -type "string" "Ambient+Diffuse";
+	setAttr ".covm[0]"  0 1 1;
+	setAttr ".cdvm[0]"  0 1 1;
+	setAttr -s 55 ".pt[66:120]" -type "float3"  0 -5.9604645e-08 5.9604645e-08 
+		0 -5.9604645e-08 5.9604645e-08 0 -5.9604645e-08 5.9604645e-08 0 -5.9604645e-08 5.9604645e-08 
+		0 -5.9604645e-08 5.9604645e-08 0 -5.9604645e-08 5.9604645e-08 0 -5.9604645e-08 5.9604645e-08 
+		0 -5.9604645e-08 5.9604645e-08 0 -5.9604645e-08 5.9604645e-08 0 -5.9604645e-08 5.9604645e-08 
+		0 -5.9604645e-08 5.9604645e-08 0 0.32584238 5.9604645e-08 0 0.32584238 5.9604645e-08 
+		0 0.32584238 5.9604645e-08 0 0.32584238 5.9604645e-08 0 0.32584238 5.9604645e-08 
+		0 0.32584238 5.9604645e-08 0 0.32584238 5.9604645e-08 0 0.32584238 5.9604645e-08 
+		0 0.32584238 5.9604645e-08 0 0.32584238 5.9604645e-08 0 0.32584238 5.9604645e-08 
+		0 0.32584238 5.9604645e-08 0 0.32584238 5.9604645e-08 0 0.32584238 5.9604645e-08 
+		0 0.32584238 5.9604645e-08 0 0.32584238 5.9604645e-08 0 0.32584238 5.9604645e-08 
+		0 0.32584238 5.9604645e-08 0 0.32584238 5.9604645e-08 0 0.32584238 5.9604645e-08 
+		0 0.32584238 5.9604645e-08 0 0.32584238 5.9604645e-08 0 0.32584238 5.9604645e-08 
+		0 0.32584238 5.9604645e-08 0 0.32584238 5.9604645e-08 0 0.32584238 5.9604645e-08 
+		0 0.32584238 5.9604645e-08 0 0.32584238 5.9604645e-08 0 0.32584238 5.9604645e-08 
+		0 0.32584238 5.9604645e-08 0 0.32584238 5.9604645e-08 0 0.32584238 5.9604645e-08 
+		0 0.32584238 5.9604645e-08 -5.2154064e-08 0.32584238 5.9604645e-08 -5.2154064e-08 
+		0.32584238 5.9604645e-08 -5.2154064e-08 0.32584238 5.9604645e-08 -5.2154064e-08 0.32584238 
+		5.9604645e-08 -5.2154064e-08 0.32584238 5.9604645e-08 -5.2154064e-08 0.32584238 5.9604645e-08 
+		-5.2154064e-08 0.32584238 5.9604645e-08 -5.2154064e-08 0.32584238 5.9604645e-08 -5.2154064e-08 
+		0.32584238 5.9604645e-08 -5.2154064e-08 0.32584238 5.9604645e-08 -5.2154064e-08 0.32584238 
+		5.9604645e-08;
 createNode UsdDefaultSettings -n "UsdDefaultRenderSettings";
 	rename -uid "D40498EF-4FE7-377D-AEE6-01BA0C9E2411";
 	setAttr ".srl" -type "string" "#usda 1.0\n(\n    renderSettingsPrimPath = \"/Render/SceneRenderSettings\"\n)\n\ndef Scope \"Render\"\n{\n    def RenderSettings \"SceneRenderSettings\"\n    {\n        custom string adskUsd:externalCamera = \"|persp\" (\n            displayName = \"External Camera\"\n        )\n        rel products = </Render/BeautyProduct>\n    }\n\n    def RenderVar \"color\"\n    {\n        uniform string sourceName = \"color\"\n    }\n\n    def RenderProduct \"BeautyProduct\"\n    {\n        rel orderedVars = </Render/color>\n        token productName = \"./default.png\"\n    }\n}\n\n";
@@ -10927,9 +10992,9 @@ createNode UsdDefaultSettings -n "UsdDefaultRenderSettings2";
 	setAttr ".asp" -type "string" "UsdDefaultRenderSettings,/Render/SceneRenderSettings";
 lockNode -l 1 ;
 createNode lightLinker -s -n "lightLinker1";
-	rename -uid "78876D22-4949-EEAF-D9D9-D893EE1D0CF6";
-	setAttr -s 3 ".lnk";
-	setAttr -s 3 ".slnk";
+	rename -uid "40395B7B-4DD8-6ED6-48F8-8C8F664261F9";
+	setAttr -s 4 ".lnk";
+	setAttr -s 4 ".slnk";
 createNode UsdDefaultSettings -n "UsdDefaultRenderSettings3";
 	rename -uid "065F34C2-456C-AAED-14D4-DDA8CBCE55BB";
 	setAttr ".srl" -type "string" "#usda 1.0\n(\n    renderSettingsPrimPath = \"/Render/SceneRenderSettings\"\n)\n\ndef Scope \"Render\"\n{\n    def RenderSettings \"SceneRenderSettings\"\n    {\n        custom string adskUsd:externalCamera = \"|persp\" (\n            displayName = \"External Camera\"\n        )\n        rel products = </Render/BeautyProduct>\n    }\n\n    def RenderVar \"color\"\n    {\n        uniform string sourceName = \"color\"\n    }\n\n    def RenderProduct \"BeautyProduct\"\n    {\n        rel orderedVars = </Render/color>\n        token productName = \"./default.png\"\n    }\n}\n\n";
@@ -10937,11 +11002,11 @@ createNode UsdDefaultSettings -n "UsdDefaultRenderSettings3";
 	setAttr ".asp" -type "string" "UsdDefaultRenderSettings,/Render/SceneRenderSettings";
 lockNode -l 1 ;
 createNode shapeEditorManager -n "shapeEditorManager";
-	rename -uid "DCABADF0-4F2C-1939-BB50-DA80AA9EC1E1";
+	rename -uid "6A1C17DC-4028-4878-8F7A-65BF2F18DCA7";
 createNode poseInterpolatorManager -n "poseInterpolatorManager";
-	rename -uid "5C38FC0A-43AA-54B9-9C4B-BCB8029360F3";
+	rename -uid "AE9FCC5C-4FE0-2138-A205-05993F11E237";
 createNode displayLayerManager -n "layerManager";
-	rename -uid "26FE199D-4B39-16A2-69DC-2A93897E473F";
+	rename -uid "3542A5A6-4CA4-6ECC-B164-2E8997A21FEB";
 	setAttr ".cdl" 1;
 	setAttr -s 2 ".dli[1]"  1;
 	setAttr -s 2 ".dli";
@@ -10949,7 +11014,7 @@ createNode displayLayer -n "defaultLayer";
 	rename -uid "C9014E56-420B-0EA5-CC73-1B82AD3B4782";
 	setAttr ".ufem" -type "stringArray" 0  ;
 createNode renderLayerManager -n "renderLayerManager";
-	rename -uid "940F827D-4B29-98B6-22C0-BC93BFE5482A";
+	rename -uid "C411969F-458C-CB2D-18FD-94AD749AEB10";
 createNode renderLayer -n "defaultRenderLayer";
 	rename -uid "081E560B-4647-3F8C-96A5-B6B8233B4D92";
 	setAttr ".g" yes;
@@ -11082,10 +11147,10 @@ createNode script -n "uiConfigurationScriptNode";
 		+ "            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 1\n            -height 1\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Front View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tmodelPanel -edit -l (localizedPanelLabel(\"Front View\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|front\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n"
 		+ "            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 0\n            -activeComponentsXray 0\n            -displayTextures 0\n            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 32768\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n            -depthOfFieldPreview 1\n            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n"
 		+ "            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n            -cullingOverride \"none\" \n            -lowQualityLighting 0\n            -maximumNumHardwareLights 1\n            -occlusionCulling 0\n            -shadingModel 0\n            -useBaseRenderer 0\n            -useReducedRenderer 0\n            -smallObjectCulling 0\n            -smallObjectThreshold -1 \n            -interactiveDisableShadows 0\n            -interactiveBackFaceCull 0\n            -sortTransparent 1\n            -controllers 1\n            -nurbsCurves 1\n            -nurbsSurfaces 1\n            -polymeshes 1\n            -subdivSurfaces 1\n            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n"
-		+ "            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 555\n            -height 706\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Persp View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n"
-		+ "\t\tmodelPanel -edit -l (localizedPanelLabel(\"Persp View\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|persp\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 0\n            -activeComponentsXray 0\n            -displayTextures 0\n            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 32768\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n"
+		+ "            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 1\n            -height 1\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Persp View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n"
+		+ "\t\tmodelPanel -edit -l (localizedPanelLabel(\"Persp View\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|persp\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 1\n            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 0\n            -activeComponentsXray 0\n            -displayTextures 0\n            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 32768\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n"
 		+ "            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n            -depthOfFieldPreview 1\n            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n            -cullingOverride \"none\" \n            -lowQualityLighting 0\n            -maximumNumHardwareLights 1\n            -occlusionCulling 0\n            -shadingModel 0\n            -useBaseRenderer 0\n            -useReducedRenderer 0\n            -smallObjectCulling 0\n            -smallObjectThreshold -1 \n            -interactiveDisableShadows 0\n            -interactiveBackFaceCull 0\n            -sortTransparent 1\n            -controllers 1\n            -nurbsCurves 1\n            -nurbsSurfaces 1\n            -polymeshes 1\n            -subdivSurfaces 1\n"
-		+ "            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 1117\n            -height 706\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n"
+		+ "            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 1116\n            -height 705\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n"
 		+ "        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"outlinerPanel\" (localizedPanelLabel(\"ToggledOutliner\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\toutlinerPanel -edit -l (localizedPanelLabel(\"ToggledOutliner\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        outlinerEditor -e \n            -showShapes 0\n            -showAssignedMaterials 0\n            -showTimeEditor 1\n            -showReferenceNodes 1\n            -showReferenceMembers 1\n            -showAttributes 0\n            -showConnected 0\n            -showAnimCurvesOnly 0\n            -showMuteInfo 0\n            -organizeByLayer 1\n            -organizeByClip 1\n            -showAnimLayerWeight 1\n            -autoExpandLayers 1\n            -autoExpand 0\n            -showDagOnly 1\n"
 		+ "            -showAssets 1\n            -showContainedOnly 1\n            -showPublishedAsConnected 0\n            -showParentContainers 0\n            -showContainerContents 1\n            -ignoreDagHierarchy 0\n            -expandConnections 0\n            -showUpstreamCurves 1\n            -showUnitlessCurves 1\n            -showCompounds 1\n            -showLeafs 1\n            -showNumericAttrsOnly 0\n            -highlightActive 1\n            -autoSelectNewObjects 0\n            -doNotSelectNewObjects 0\n            -dropIsParent 1\n            -transmitFilters 0\n            -setFilter \"defaultSetFilter\" \n            -showSetMembers 1\n            -allowMultiSelection 1\n            -alwaysToggleSelect 0\n            -directSelect 0\n            -isSet 0\n            -isSetMember 0\n            -showUfeItems 1\n            -displayMode \"DAG\" \n            -expandObjects 0\n            -setsIgnoreFilters 1\n            -containersIgnoreFilters 0\n            -editAttrName 0\n            -showAttrValues 0\n            -highlightSecondary 0\n"
 		+ "            -showUVAttrsOnly 0\n            -showTextureNodesOnly 0\n            -attrAlphaOrder \"default\" \n            -animLayerFilterOptions \"allAffecting\" \n            -sortOrder \"none\" \n            -longNames 0\n            -niceNames 1\n            -showNamespace 1\n            -showPinIcons 0\n            -mapMotionTrails 0\n            -ignoreHiddenAttribute 0\n            -ignoreOutlinerColor 0\n            -renderFilterVisible 0\n            -renderFilterIndex 0\n            -selectionOrder \"chronological\" \n            -expandAttribute 0\n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"outlinerPanel\" (localizedPanelLabel(\"Outliner\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\toutlinerPanel -edit -l (localizedPanelLabel(\"Outliner\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        outlinerEditor -e \n            -showShapes 0\n            -showAssignedMaterials 0\n            -showTimeEditor 1\n"
@@ -11113,8 +11178,8 @@ createNode script -n "uiConfigurationScriptNode";
 		+ "                -interactiveBackFaceCull 0\n                -sortTransparent 1\n                -controllers 1\n                -nurbsCurves 1\n                -nurbsSurfaces 1\n                -polymeshes 1\n                -subdivSurfaces 1\n                -planes 1\n                -lights 1\n                -cameras 1\n                -controlVertices 1\n                -hulls 1\n                -grid 1\n                -imagePlane 1\n                -joints 1\n                -ikHandles 1\n                -deformers 1\n                -dynamics 1\n                -particleInstancers 1\n                -fluids 1\n                -hairSystems 1\n                -follicles 1\n                -nCloths 1\n                -nParticles 1\n                -nRigids 1\n                -dynamicConstraints 1\n                -locators 1\n                -manipulators 1\n                -pluginShapes 1\n                -dimensions 1\n                -handles 1\n                -pivots 1\n                -textures 1\n                -strokes 1\n                -motionTrails 1\n"
 		+ "                -clipGhosts 1\n                -bluePencil 1\n                -greasePencils 0\n                -shadows 0\n                -captureSequenceNumber -1\n                -width 0\n                -height 0\n                -sceneRenderFilter 0\n                -displayMode \"centerEye\" \n                -viewColor 0 0 0 1 \n                -useCustomBackground 1\n                $editorName;\n            stereoCameraView -e -viewSelected 0 $editorName;\n            stereoCameraView -e \n                -pluginObjects \"gpuCacheDisplayFilter\" 1 \n                -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n                $editorName; };\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\tif ($useSceneConfig) {\n        string $configName = `getPanel -cwl (localizedPanelLabel(\"Current Layout\"))`;\n        if (\"\" != $configName) {\n\t\t\tpanelConfiguration -edit -label (localizedPanelLabel(\"Current Layout\")) \n\t\t\t\t-userCreated false\n\t\t\t\t-defaultImage \"\"\n\t\t\t\t-image \"\"\n\t\t\t\t-sc false\n\t\t\t\t-configString \"global string $gMainPane; paneLayout -e -cn \\\"single\\\" -ps 1 100 100 $gMainPane;\"\n"
 		+ "\t\t\t\t-removeAllPanels\n\t\t\t\t-ap false\n\t\t\t\t\t(localizedPanelLabel(\"Persp View\")) \n\t\t\t\t\t\"modelPanel\"\n"
-		+ "\t\t\t\t\t\"$panelName = `modelPanel -unParent -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels `;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -cam `findStartUpCamera persp` \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"smoothShaded\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 0\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 0\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 32768\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 1\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 1117\\n    -height 706\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    -pluginObjects \\\"mayaUsdProxyShapeBaseDisplayFilter\\\" 1 \\n    $editorName\"\n"
-		+ "\t\t\t\t\t\"modelPanel -edit -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels  $panelName;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -cam `findStartUpCamera persp` \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"smoothShaded\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 0\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 0\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 32768\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 1\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 1117\\n    -height 706\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    -pluginObjects \\\"mayaUsdProxyShapeBaseDisplayFilter\\\" 1 \\n    $editorName\"\n"
+		+ "\t\t\t\t\t\"$panelName = `modelPanel -unParent -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels `;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -cam `findStartUpCamera persp` \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"smoothShaded\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 1\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 0\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 32768\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 1\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 1116\\n    -height 705\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    -pluginObjects \\\"mayaUsdProxyShapeBaseDisplayFilter\\\" 1 \\n    $editorName\"\n"
+		+ "\t\t\t\t\t\"modelPanel -edit -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels  $panelName;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -cam `findStartUpCamera persp` \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"smoothShaded\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 1\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 0\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 32768\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 1\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 1116\\n    -height 705\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    -pluginObjects \\\"mayaUsdProxyShapeBaseDisplayFilter\\\" 1 \\n    $editorName\"\n"
 		+ "\t\t\t\t$configName;\n\n            setNamedPanelLayout (localizedPanelLabel(\"Current Layout\"));\n        }\n\n        panelHistory -e -clear mainPanelHistory;\n        sceneUIReplacement -clear;\n\t}\n\n\ngrid -spacing 5 -size 12 -divisions 5 -displayAxes yes -displayGridLines yes -displayDivisionLines yes -displayPerspectiveLabels no -displayOrthographicLabels no -displayAxesBold yes -perspectiveLabelPosition axis -orthographicLabelPosition edge;\nviewManip -drawCompass 0 -compassAngle 0 -frontParameters \"\" -homeParameters \"\" -selectionLockParameters \"\";\n}\n");
 	setAttr ".st" 3;
 createNode script -n "sceneConfigurationScriptNode";
@@ -11542,7 +11607,6 @@ createNode openPBRSurface -n "Phone_FNAf_Mat";
 createNode shadingEngine -n "openPBRSurface1SG";
 	rename -uid "70695B6B-4092-63B1-2E0D-618B88A34052";
 	setAttr ".ihi" 0;
-	setAttr -s 19 ".dsm";
 	setAttr ".ro" yes;
 createNode materialInfo -n "materialInfo1";
 	rename -uid "14953847-4C41-E597-3697-F8A055FA980C";
@@ -24983,20 +25047,6 @@ createNode file -n "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Roughness_1";
 	rename -uid "4A8CC4FF-4D1F-6267-28B5-DA904A1ED233";
 	setAttr ".ftn" -type "string" "C:/UVU-AGD-Portfolio/Textures/Phone FNAF totxt 001_Phone_FNAf_Mat_Roughness.png";
 	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
-createNode place2dTexture -n "place2dTexture2";
-	rename -uid "42B547D4-4E2D-CB8F-09B5-F983BF866EAD";
-createNode file -n "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1";
-	rename -uid "C3439FC6-479A-A6F9-B015-E49396204216";
-	setAttr ".ftn" -type "string" "C:/Users/11094931/Documents/GitHub/UVU-AGD-Portfolio//Textures/Phone FNAF totxt 001_Phone_FNAf_Mat_BaseColor.png";
-	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
-createNode place2dTexture -n "place2dTexture3";
-	rename -uid "9C713787-4E2B-9CD2-83EC-C583335B10F3";
-createNode file -n "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Height_1";
-	rename -uid "C58123E2-4515-510A-6FF2-9A9A8B30966E";
-	setAttr ".ftn" -type "string" "C:/UVU-AGD-Portfolio/Textures/Phone FNAF totxt 001_Phone_FNAf_Mat_Height.png";
-	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
-createNode place2dTexture -n "place2dTexture4";
-	rename -uid "4F51380C-47B7-7AB7-352C-48B2CA2A0916";
 createNode file -n "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Metallic_1";
 	rename -uid "4525DE6C-47BF-7AA1-A88E-99B5C550F313";
 	setAttr ".ftn" -type "string" "C:/UVU-AGD-Portfolio/Textures/Phone FNAF totxt 001_Phone_FNAf_Mat_Metallic.png";
@@ -25009,7 +25059,7 @@ createNode aiOptions -s -n "defaultArnoldRenderOptions";
 	rename -uid "E7A4A831-4014-1DD3-CFFF-BA984BE3347F";
 	addAttr -ci true -sn "ARV_options" -ln "ARV_options" -dt "string";
 	setAttr ".version" -type "string" "5.6.2";
-	setAttr ".ARV_options" -type "string" "Test Resolution=100%;Camera=perspShape;Color Management.Gamma=1;Color Management.Exposure=0;Background.BG=BG Color;Background.Color=0 0 0;Background.Image=;Background.Scale=1 1;Background.Offset=0 0;Background.Apply Color Management=1;Foreground.Enable FG=0;Foreground.Image=;Foreground.Scale=1 1;Foreground.Offset=0 0;Foreground.Apply Color Management=1;Interactive.FPS=16";
+	setAttr ".ARV_options" -type "string" "Test Resolution=100%;Camera=perspShape;Color Management.Gamma=1;Color Management.Exposure=0;Background.BG=BG Color;Background.Color=0 0 0;Background.Image=;Background.Scale=1  1;Background.Offset=0  0;Background.Apply Color Management=1;Foreground.Enable FG=0;Foreground.Image=;Foreground.Scale=1  1;Foreground.Offset=0  0;Foreground.Apply Color Management=1;Interactive.FPS=16";
 createNode aiAOVFilter -s -n "defaultArnoldFilter";
 	rename -uid "73003055-46A9-B949-805E-FDA76E8A0126";
 	setAttr ".ai_translator" -type "string" "gaussian";
@@ -25022,54 +25072,69 @@ createNode aiAOVDriver -s -n "defaultArnoldDisplayDriver";
 	setAttr ".output_mode" 0;
 createNode aiImagerDenoiserOidn -s -n "defaultArnoldDenoiser";
 	rename -uid "623428B7-45C5-0B6E-404A-68B4FC4CD274";
+createNode file -n "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1";
+	rename -uid "A54DBA3E-44C6-FF53-E68A-DEA9ED273A8C";
+	setAttr ".ftn" -type "string" "C:/Users/11094931/Documents/GitHub/UVU-AGD-Portfolio/Textures/Fnaf/Phone FNAF totxt 001_Phone_FNAf_Mat_BaseColor.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture6";
+	rename -uid "4BF02EDE-4C41-B435-E4AC-8BACAC03AEFB";
+createNode polyPlane -n "polyPlane1";
+	rename -uid "4E59C385-42A6-EF23-B248-CAAB46E464DC";
+	setAttr ".cuv" 2;
+createNode openPBRSurface -n "openPBRSurface2";
+	rename -uid "C074FB72-45DA-BB94-3C2B-FA82BBD29284";
+createNode shadingEngine -n "openPBRSurface2SG";
+	rename -uid "985B7508-47E0-D0DA-8250-0B8BB9890407";
+	setAttr ".ihi" 0;
+	setAttr -s 20 ".dsm";
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo2";
+	rename -uid "9B713380-43A5-371B-D5CF-3A9F98766613";
 createNode nodeGraphEditorInfo -n "hyperShadePrimaryNodeEditorSavedTabsInfo";
-	rename -uid "21C568CA-4153-5B78-D41C-C3846DAFC14B";
+	rename -uid "B5826E90-430D-B1C4-4226-B1AB5934872C";
 	setAttr ".tgi[0].tn" -type "string" "Untitled_1";
-	setAttr ".tgi[0].vl" -type "double2" -626.77249015092423 -1246.4088756172689 ;
-	setAttr ".tgi[0].vh" -type "double2" 914.72029283574921 -242.31724633237158 ;
-	setAttr -s 14 ".tgi[0].ni";
-	setAttr ".tgi[0].ni[0].x" -269.93487548828125;
-	setAttr ".tgi[0].ni[0].y" -691.495361328125;
+	setAttr ".tgi[0].vl" -type "double2" 262.35254527622612 -1239.3031399200922 ;
+	setAttr ".tgi[0].vh" -type "double2" 2083.0951553204736 -178.92747213864129 ;
+	setAttr -s 13 ".tgi[0].ni";
+	setAttr ".tgi[0].ni[0].x" 17.863548278808594;
+	setAttr ".tgi[0].ni[0].y" -288.19454956054688;
 	setAttr ".tgi[0].ni[0].nvs" 1923;
-	setAttr ".tgi[0].ni[1].x" 9.7536220550537109;
-	setAttr ".tgi[0].ni[1].y" -938.64617919921875;
+	setAttr ".tgi[0].ni[1].x" 648.5714111328125;
+	setAttr ".tgi[0].ni[1].y" -682.85711669921875;
 	setAttr ".tgi[0].ni[1].nvs" 1923;
-	setAttr ".tgi[0].ni[2].x" -512.1683349609375;
-	setAttr ".tgi[0].ni[2].y" -944.16668701171875;
-	setAttr ".tgi[0].ni[2].nvs" 1923;
-	setAttr ".tgi[0].ni[3].x" -58.431377410888672;
-	setAttr ".tgi[0].ni[3].y" -479.97247314453125;
+	setAttr ".tgi[0].ni[2].x" 271.90475463867188;
+	setAttr ".tgi[0].ni[2].y" -328.5714111328125;
+	setAttr ".tgi[0].ni[2].nvs" 1971;
+	setAttr ".tgi[0].ni[3].x" -290.73974609375;
+	setAttr ".tgi[0].ni[3].y" -944.16668701171875;
 	setAttr ".tgi[0].ni[3].nvs" 1923;
-	setAttr ".tgi[0].ni[4].x" 360;
-	setAttr ".tgi[0].ni[4].y" -2387.142822265625;
+	setAttr ".tgi[0].ni[4].x" -279.85995483398438;
+	setAttr ".tgi[0].ni[4].y" -479.97247314453125;
 	setAttr ".tgi[0].ni[4].nvs" 1923;
-	setAttr ".tgi[0].ni[5].x" -195.99748229980469;
-	setAttr ".tgi[0].ni[5].y" -334.44631958007812;
+	setAttr ".tgi[0].ni[5].x" -512.1683349609375;
+	setAttr ".tgi[0].ni[5].y" -944.16668701171875;
 	setAttr ".tgi[0].ni[5].nvs" 1923;
-	setAttr ".tgi[0].ni[6].x" -279.85995483398438;
+	setAttr ".tgi[0].ni[6].x" -58.431377410888672;
 	setAttr ".tgi[0].ni[6].y" -479.97247314453125;
 	setAttr ".tgi[0].ni[6].nvs" 1923;
-	setAttr ".tgi[0].ni[7].x" -417.426025390625;
-	setAttr ".tgi[0].ni[7].y" -334.44631958007812;
+	setAttr ".tgi[0].ni[7].x" 9.7536220550537109;
+	setAttr ".tgi[0].ni[7].y" -938.64617919921875;
 	setAttr ".tgi[0].ni[7].nvs" 1923;
-	setAttr ".tgi[0].ni[8].x" -228.01043701171875;
-	setAttr ".tgi[0].ni[8].y" -1185.130859375;
+	setAttr ".tgi[0].ni[8].x" -270.04055786132812;
+	setAttr ".tgi[0].ni[8].y" -293.85202026367188;
 	setAttr ".tgi[0].ni[8].nvs" 1923;
-	setAttr ".tgi[0].ni[9].x" -290.73974609375;
-	setAttr ".tgi[0].ni[9].y" -944.16668701171875;
-	setAttr ".tgi[0].ni[9].nvs" 1923;
+	setAttr ".tgi[0].ni[9].x" 1185.2490234375;
+	setAttr ".tgi[0].ni[9].y" -442.72824096679688;
+	setAttr ".tgi[0].ni[9].nvs" 1971;
 	setAttr ".tgi[0].ni[10].x" 497.61904907226562;
 	setAttr ".tgi[0].ni[10].y" -328.5714111328125;
 	setAttr ".tgi[0].ni[10].nvs" 1923;
-	setAttr ".tgi[0].ni[11].x" 271.90475463867188;
-	setAttr ".tgi[0].ni[11].y" -328.5714111328125;
-	setAttr ".tgi[0].ni[11].nvs" 1971;
-	setAttr ".tgi[0].ni[12].x" -6.5818548202514648;
-	setAttr ".tgi[0].ni[12].y" -1185.130859375;
+	setAttr ".tgi[0].ni[11].x" 1410.9632568359375;
+	setAttr ".tgi[0].ni[11].y" -442.72824096679688;
+	setAttr ".tgi[0].ni[11].nvs" 1923;
+	setAttr ".tgi[0].ni[12].x" -154.28572082519531;
+	setAttr ".tgi[0].ni[12].y" -687.14288330078125;
 	setAttr ".tgi[0].ni[12].nvs" 1923;
-	setAttr ".tgi[0].ni[13].x" -48.506294250488281;
-	setAttr ".tgi[0].ni[13].y" -691.495361328125;
-	setAttr ".tgi[0].ni[13].nvs" 1923;
 select -ne :time1;
 	setAttr ".o" 90;
 	setAttr ".unw" 90;
@@ -25081,17 +25146,19 @@ select -ne :hardwareRenderingGlobals;
 	setAttr ".fprt" yes;
 	setAttr ".rtfm" 1;
 select -ne :renderPartition;
-	setAttr -s 3 ".st";
+	setAttr -s 4 ".st";
 select -ne :renderGlobalsList1;
 select -ne :defaultShaderList1;
-	setAttr -s 7 ".s";
+	setAttr -s 8 ".s";
 select -ne :postProcessList1;
 	setAttr -s 2 ".p";
 select -ne :defaultRenderUtilityList1;
-	setAttr -s 6 ".u";
+	setAttr -s 4 ".u";
 select -ne :defaultRenderingList1;
+select -ne :lightList1;
+	setAttr -s 2 ".l";
 select -ne :defaultTextureList1;
-	setAttr -s 5 ".tx";
+	setAttr -s 4 ".tx";
 select -ne :standardSurface1;
 	setAttr ".bc" -type "float3" 0.40000001 0.40000001 0.40000001 ;
 	setAttr ".sr" 0.5;
@@ -25099,6 +25166,7 @@ select -ne :openPBR_shader1;
 	setAttr ".bc" -type "float3" 0.40000001 0.40000001 0.40000001 ;
 	setAttr ".sr" 0.5;
 select -ne :initialShadingGroup;
+	setAttr -s 2 ".dsm";
 	setAttr ".ro" yes;
 select -ne :initialParticleSE;
 	setAttr ".ro" yes;
@@ -25108,6 +25176,8 @@ select -ne :defaultRenderGlobals;
 	setAttr ".dss" -type "string" "openPBR_shader1";
 select -ne :defaultResolution;
 	setAttr ".pa" 1;
+select -ne :defaultLightSet;
+	setAttr -s 2 ".dsm";
 select -ne :defaultColorMgtGlobals;
 	setAttr ".cfe" yes;
 	setAttr ".cfp" -type "string" "<MAYA_RESOURCES>/OCIO-configs/Maya2022-default/config.ocio";
@@ -25143,12 +25213,15 @@ connectAttr "polyTweakUV10.out" "BodyShape.i";
 connectAttr "polyTweakUV10.uvtk[0]" "BodyShape.uvst[0].uvtw";
 connectAttr "polyTweakUV146.out" "Wheel_Back_LShape.i";
 connectAttr "polyTweakUV146.uvtk[0]" "Wheel_Back_LShape.uvst[0].uvtw";
+connectAttr "polyPlane1.out" "pPlaneShape1.i";
 relationship "link" ":lightLinker1" ":initialShadingGroup.message" ":defaultLightSet.message";
 relationship "link" ":lightLinker1" ":initialParticleSE.message" ":defaultLightSet.message";
 relationship "link" ":lightLinker1" "openPBRSurface1SG.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "openPBRSurface2SG.message" ":defaultLightSet.message";
 relationship "shadowLink" ":lightLinker1" ":initialShadingGroup.message" ":defaultLightSet.message";
 relationship "shadowLink" ":lightLinker1" ":initialParticleSE.message" ":defaultLightSet.message";
 relationship "shadowLink" ":lightLinker1" "openPBRSurface1SG.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "openPBRSurface2SG.message" ":defaultLightSet.message";
 connectAttr "layerManager.dli[0]" "defaultLayer.id";
 connectAttr "renderLayerManager.rlmi[0]" "defaultRenderLayer.rlid";
 connectAttr "layerManager.dli[1]" "layer1.id";
@@ -25210,28 +25283,10 @@ connectAttr "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Metallic_1.oa" "Phone_FNAf_Mat.
 connectAttr "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Roughness_1.oa" "Phone_FNAf_Mat.sr"
 		;
 connectAttr "Phone_FNAf_Mat.oc" "openPBRSurface1SG.ss";
-connectAttr "DialShape.iog" "openPBRSurface1SG.dsm" -na;
-connectAttr "Tooth_RShape.iog" "openPBRSurface1SG.dsm" -na;
-connectAttr "Eye_RShape.iog" "openPBRSurface1SG.dsm" -na;
-connectAttr "Tooth_Mid_LShape.iog" "openPBRSurface1SG.dsm" -na;
-connectAttr "Tooth_Mid_RShape.iog" "openPBRSurface1SG.dsm" -na;
-connectAttr "Holder_RShape.iog" "openPBRSurface1SG.dsm" -na;
-connectAttr "Wheel_Back_RShape.iog" "openPBRSurface1SG.dsm" -na;
-connectAttr "Eyelid_RShape.iog" "openPBRSurface1SG.dsm" -na;
-connectAttr "Wheel_Front_RShape.iog" "openPBRSurface1SG.dsm" -na;
-connectAttr "NoseShape.iog" "openPBRSurface1SG.dsm" -na;
-connectAttr "Eye_LShape.iog" "openPBRSurface1SG.dsm" -na;
-connectAttr "Wheel_Back_LShape.iog" "openPBRSurface1SG.dsm" -na;
-connectAttr "TongueShape.iog" "openPBRSurface1SG.dsm" -na;
-connectAttr "PhoneShape.iog" "openPBRSurface1SG.dsm" -na;
-connectAttr "BodyShape.iog" "openPBRSurface1SG.dsm" -na;
-connectAttr "Wheel_Front_LShape.iog" "openPBRSurface1SG.dsm" -na;
-connectAttr "Holder_LShape.iog" "openPBRSurface1SG.dsm" -na;
-connectAttr "Tooth_LShape.iog" "openPBRSurface1SG.dsm" -na;
-connectAttr "Eyelid_LShape.iog" "openPBRSurface1SG.dsm" -na;
 connectAttr "openPBRSurface1SG.msg" "materialInfo1.sg";
 connectAttr "Phone_FNAf_Mat.msg" "materialInfo1.m";
-connectAttr "Phone_FNAf_Mat.msg" "materialInfo1.t" -na;
+connectAttr "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.msg" "materialInfo1.t"
+		 -na;
 connectAttr "DialShape2.o" "polyBridgeEdge2.ip";
 connectAttr "DialShape.wm" "polyBridgeEdge2.mp";
 connectAttr "polyBridgeEdge2.out" "polyBridgeEdge3.ip";
@@ -25804,130 +25859,6 @@ connectAttr ":defaultColorMgtGlobals.cfp" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_R
 		;
 connectAttr ":defaultColorMgtGlobals.wsn" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Roughness_1.ws"
 		;
-connectAttr "place2dTexture2.c" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Roughness_1.c"
-		;
-connectAttr "place2dTexture2.tf" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Roughness_1.tf"
-		;
-connectAttr "place2dTexture2.rf" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Roughness_1.rf"
-		;
-connectAttr "place2dTexture2.mu" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Roughness_1.mu"
-		;
-connectAttr "place2dTexture2.mv" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Roughness_1.mv"
-		;
-connectAttr "place2dTexture2.s" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Roughness_1.s"
-		;
-connectAttr "place2dTexture2.wu" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Roughness_1.wu"
-		;
-connectAttr "place2dTexture2.wv" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Roughness_1.wv"
-		;
-connectAttr "place2dTexture2.re" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Roughness_1.re"
-		;
-connectAttr "place2dTexture2.of" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Roughness_1.of"
-		;
-connectAttr "place2dTexture2.r" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Roughness_1.ro"
-		;
-connectAttr "place2dTexture2.n" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Roughness_1.n"
-		;
-connectAttr "place2dTexture2.vt1" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Roughness_1.vt1"
-		;
-connectAttr "place2dTexture2.vt2" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Roughness_1.vt2"
-		;
-connectAttr "place2dTexture2.vt3" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Roughness_1.vt3"
-		;
-connectAttr "place2dTexture2.vc1" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Roughness_1.vc1"
-		;
-connectAttr "place2dTexture2.o" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Roughness_1.uv"
-		;
-connectAttr "place2dTexture2.ofs" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Roughness_1.fs"
-		;
-connectAttr ":defaultColorMgtGlobals.cme" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.cme"
-		;
-connectAttr ":defaultColorMgtGlobals.cfe" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.cmcf"
-		;
-connectAttr ":defaultColorMgtGlobals.cfp" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.cmcp"
-		;
-connectAttr ":defaultColorMgtGlobals.wsn" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.ws"
-		;
-connectAttr "place2dTexture3.c" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.c"
-		;
-connectAttr "place2dTexture3.tf" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.tf"
-		;
-connectAttr "place2dTexture3.rf" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.rf"
-		;
-connectAttr "place2dTexture3.mu" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.mu"
-		;
-connectAttr "place2dTexture3.mv" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.mv"
-		;
-connectAttr "place2dTexture3.s" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.s"
-		;
-connectAttr "place2dTexture3.wu" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.wu"
-		;
-connectAttr "place2dTexture3.wv" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.wv"
-		;
-connectAttr "place2dTexture3.re" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.re"
-		;
-connectAttr "place2dTexture3.of" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.of"
-		;
-connectAttr "place2dTexture3.r" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.ro"
-		;
-connectAttr "place2dTexture3.n" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.n"
-		;
-connectAttr "place2dTexture3.vt1" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.vt1"
-		;
-connectAttr "place2dTexture3.vt2" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.vt2"
-		;
-connectAttr "place2dTexture3.vt3" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.vt3"
-		;
-connectAttr "place2dTexture3.vc1" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.vc1"
-		;
-connectAttr "place2dTexture3.o" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.uv"
-		;
-connectAttr "place2dTexture3.ofs" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.fs"
-		;
-connectAttr ":defaultColorMgtGlobals.cme" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Height_1.cme"
-		;
-connectAttr ":defaultColorMgtGlobals.cfe" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Height_1.cmcf"
-		;
-connectAttr ":defaultColorMgtGlobals.cfp" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Height_1.cmcp"
-		;
-connectAttr ":defaultColorMgtGlobals.wsn" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Height_1.ws"
-		;
-connectAttr "place2dTexture4.c" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Height_1.c"
-		;
-connectAttr "place2dTexture4.tf" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Height_1.tf"
-		;
-connectAttr "place2dTexture4.rf" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Height_1.rf"
-		;
-connectAttr "place2dTexture4.mu" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Height_1.mu"
-		;
-connectAttr "place2dTexture4.mv" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Height_1.mv"
-		;
-connectAttr "place2dTexture4.s" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Height_1.s"
-		;
-connectAttr "place2dTexture4.wu" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Height_1.wu"
-		;
-connectAttr "place2dTexture4.wv" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Height_1.wv"
-		;
-connectAttr "place2dTexture4.re" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Height_1.re"
-		;
-connectAttr "place2dTexture4.of" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Height_1.of"
-		;
-connectAttr "place2dTexture4.r" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Height_1.ro"
-		;
-connectAttr "place2dTexture4.n" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Height_1.n"
-		;
-connectAttr "place2dTexture4.vt1" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Height_1.vt1"
-		;
-connectAttr "place2dTexture4.vt2" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Height_1.vt2"
-		;
-connectAttr "place2dTexture4.vt3" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Height_1.vt3"
-		;
-connectAttr "place2dTexture4.vc1" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Height_1.vc1"
-		;
-connectAttr "place2dTexture4.o" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Height_1.uv"
-		;
-connectAttr "place2dTexture4.ofs" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Height_1.fs"
-		;
 connectAttr ":defaultColorMgtGlobals.cme" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Metallic_1.cme"
 		;
 connectAttr ":defaultColorMgtGlobals.cfe" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Metallic_1.cmcf"
@@ -25980,52 +25911,119 @@ connectAttr ":defaultArnoldDisplayDriver.msg" ":defaultArnoldRenderOptions.drive
 		 -na;
 connectAttr ":defaultArnoldFilter.msg" ":defaultArnoldRenderOptions.filt";
 connectAttr ":defaultArnoldDriver.msg" ":defaultArnoldRenderOptions.drvr";
-connectAttr "place2dTexture2.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[0].dn"
+connectAttr ":defaultColorMgtGlobals.cme" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.cme"
 		;
-connectAttr "aiNormalMap1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[1].dn"
+connectAttr ":defaultColorMgtGlobals.cfe" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.cmcf"
 		;
-connectAttr "place2dTexture1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[2].dn"
+connectAttr ":defaultColorMgtGlobals.cfp" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.cmcp"
 		;
-connectAttr "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Metallic_1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[3].dn"
+connectAttr ":defaultColorMgtGlobals.wsn" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.ws"
 		;
-connectAttr "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[5].dn"
+connectAttr "place2dTexture6.c" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.c"
 		;
-connectAttr "place2dTexture5.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[6].dn"
+connectAttr "place2dTexture6.tf" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.tf"
 		;
-connectAttr "place2dTexture3.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[7].dn"
+connectAttr "place2dTexture6.rf" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.rf"
 		;
-connectAttr "place2dTexture4.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[8].dn"
+connectAttr "place2dTexture6.mu" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.mu"
 		;
-connectAttr "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Normal_1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[9].dn"
+connectAttr "place2dTexture6.mv" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.mv"
+		;
+connectAttr "place2dTexture6.s" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.s"
+		;
+connectAttr "place2dTexture6.wu" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.wu"
+		;
+connectAttr "place2dTexture6.wv" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.wv"
+		;
+connectAttr "place2dTexture6.re" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.re"
+		;
+connectAttr "place2dTexture6.of" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.of"
+		;
+connectAttr "place2dTexture6.r" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.ro"
+		;
+connectAttr "place2dTexture6.n" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.n"
+		;
+connectAttr "place2dTexture6.vt1" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.vt1"
+		;
+connectAttr "place2dTexture6.vt2" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.vt2"
+		;
+connectAttr "place2dTexture6.vt3" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.vt3"
+		;
+connectAttr "place2dTexture6.vc1" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.vc1"
+		;
+connectAttr "place2dTexture6.o" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.uv"
+		;
+connectAttr "place2dTexture6.ofs" "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.fs"
+		;
+connectAttr "openPBRSurface2.oc" "openPBRSurface2SG.ss";
+connectAttr "Tooth_Mid_RShape.iog" "openPBRSurface2SG.dsm" -na;
+connectAttr "Wheel_Front_RShape.iog" "openPBRSurface2SG.dsm" -na;
+connectAttr "Wheel_Back_LShape.iog" "openPBRSurface2SG.dsm" -na;
+connectAttr "BodyShape.iog" "openPBRSurface2SG.dsm" -na;
+connectAttr "Eye_LShape.iog" "openPBRSurface2SG.dsm" -na;
+connectAttr "Eyelid_LShape.iog" "openPBRSurface2SG.dsm" -na;
+connectAttr "PhoneShape.iog" "openPBRSurface2SG.dsm" -na;
+connectAttr "Eye_RShape.iog" "openPBRSurface2SG.dsm" -na;
+connectAttr "Holder_RShape.iog" "openPBRSurface2SG.dsm" -na;
+connectAttr "Tooth_Mid_LShape.iog" "openPBRSurface2SG.dsm" -na;
+connectAttr "Holder_LShape.iog" "openPBRSurface2SG.dsm" -na;
+connectAttr "Wheel_Front_LShape.iog" "openPBRSurface2SG.dsm" -na;
+connectAttr "Tooth_LShape.iog" "openPBRSurface2SG.dsm" -na;
+connectAttr "NoseShape.iog" "openPBRSurface2SG.dsm" -na;
+connectAttr "Wheel_Back_RShape.iog" "openPBRSurface2SG.dsm" -na;
+connectAttr "Tooth_RShape.iog" "openPBRSurface2SG.dsm" -na;
+connectAttr "TongueShape.iog" "openPBRSurface2SG.dsm" -na;
+connectAttr "DialShape.iog" "openPBRSurface2SG.dsm" -na;
+connectAttr "Eyelid_RShape.iog" "openPBRSurface2SG.dsm" -na;
+connectAttr "openPBRSurface2SG.msg" "materialInfo2.sg";
+connectAttr "openPBRSurface2.msg" "materialInfo2.m";
+connectAttr "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[0].dn"
+		;
+connectAttr "aiAreaLightShape1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[1].dn"
+		;
+connectAttr "Phone_FNAf_Mat.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[2].dn"
+		;
+connectAttr "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Normal_1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[3].dn"
+		;
+connectAttr "place2dTexture5.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[4].dn"
+		;
+connectAttr "place2dTexture1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[5].dn"
+		;
+connectAttr "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Metallic_1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[6].dn"
+		;
+connectAttr "aiNormalMap1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[7].dn"
+		;
+connectAttr "place2dTexture6.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[8].dn"
+		;
+connectAttr "openPBRSurface2.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[9].dn"
 		;
 connectAttr "openPBRSurface1SG.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[10].dn"
 		;
-connectAttr "Phone_FNAf_Mat.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[11].dn"
+connectAttr "openPBRSurface2SG.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[11].dn"
 		;
-connectAttr "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Height_1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[12].dn"
-		;
-connectAttr "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Roughness_1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[13].dn"
+connectAttr "aiAreaLightShape2.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[12].dn"
 		;
 connectAttr "openPBRSurface1SG.pa" ":renderPartition.st" -na;
+connectAttr "openPBRSurface2SG.pa" ":renderPartition.st" -na;
 connectAttr "Phone_FNAf_Mat.msg" ":defaultShaderList1.s" -na;
+connectAttr "openPBRSurface2.msg" ":defaultShaderList1.s" -na;
 connectAttr "place2dTexture1.msg" ":defaultRenderUtilityList1.u" -na;
-connectAttr "place2dTexture2.msg" ":defaultRenderUtilityList1.u" -na;
-connectAttr "place2dTexture3.msg" ":defaultRenderUtilityList1.u" -na;
-connectAttr "place2dTexture4.msg" ":defaultRenderUtilityList1.u" -na;
 connectAttr "place2dTexture5.msg" ":defaultRenderUtilityList1.u" -na;
 connectAttr "aiNormalMap1.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture6.msg" ":defaultRenderUtilityList1.u" -na;
 connectAttr "defaultRenderLayer.msg" ":defaultRenderingList1.r" -na;
+connectAttr "aiAreaLightShape1.ltd" ":lightList1.l" -na;
+connectAttr "aiAreaLightShape2.ltd" ":lightList1.l" -na;
 connectAttr "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Normal_1.msg" ":defaultTextureList1.tx"
 		 -na;
 connectAttr "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Roughness_1.msg" ":defaultTextureList1.tx"
 		 -na;
-connectAttr "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.msg" ":defaultTextureList1.tx"
-		 -na;
-connectAttr "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Height_1.msg" ":defaultTextureList1.tx"
-		 -na;
 connectAttr "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Metallic_1.msg" ":defaultTextureList1.tx"
 		 -na;
+connectAttr "Phone_FNAF_totxt_001_Phone_FNAf_Mat_BaseColor_1.msg" ":defaultTextureList1.tx"
+		 -na;
 connectAttr "pCylinderShape5.iog" ":initialShadingGroup.dsm" -na;
-connectAttr "Phone_FNAF_totxt_001_Phone_FNAf_Mat_Height_1.oc" ":internal_standInShader.ic"
-		;
+connectAttr "pPlaneShape1.iog" ":initialShadingGroup.dsm" -na;
+connectAttr "aiAreaLight1.iog" ":defaultLightSet.dsm" -na;
+connectAttr "aiAreaLight2.iog" ":defaultLightSet.dsm" -na;
 // End of Phone FNAF.ma
