@@ -1,6 +1,6 @@
 //Maya ASCII 2027 scene
 //Name: Dresser BIg FNAF.ma
-//Last modified: Wed, Dec 09, 2026 04:27:12 PM
+//Last modified: Wed, Dec 09, 2026 04:39:53 PM
 //Codeset: 1252
 requires maya "2027";
 requires "stereoCamera" "10.0";
@@ -12,7 +12,7 @@ fileInfo "product" "Maya 2027";
 fileInfo "version" "2027";
 fileInfo "cutIdentifier" "202604221258-70da84b25e";
 fileInfo "osv" "Windows 11 Enterprise v2009 (Build: 26300)";
-fileInfo "UUID" "58748920-4DFE-01C2-C266-0EAE6B04AB9A";
+fileInfo "UUID" "AD5FF21D-45C5-505D-BE03-CD953E745FA2";
 fileInfo "license" "education";
 createNode transform -s -n "persp";
 	rename -uid "0F0C7841-4357-06E4-A026-61A64385002B";
